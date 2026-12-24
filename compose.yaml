@@ -17,7 +17,7 @@ services:
       - api
       - client
   client:
-    image: client
+    image: omarsheikh1/client
     build:
       dockerfile: Dockerfile.dev
       context: ./client
@@ -27,7 +27,7 @@ services:
     environment:
       - WDS_SOCKET_PORT=0
   worker:
-    image: worker
+    image: omarsheikh1/worker
     build:
       dockerfile: Dockerfile.dev
       context: ./worker
@@ -38,7 +38,7 @@ services:
       - REDIS_HOST=redis
       - REDIS_PORT=6379
   api:
-    image: server
+    image: omarsheikh1/server
     build:
       context: ./server
       dockerfile: Dockerfile.dev
